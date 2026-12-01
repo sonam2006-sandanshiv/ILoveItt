@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f3ef"><title>Blendcheck · Makeup video search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">b</span><span>blendcheck</span></a><span class="top-note">Search any brand, product or shade</span></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><span class="eyebrow">MAKEUP VIDEO SEARCH · WORLDWIDE</span><h1>Every brand.<br><em>Every shade.</em></h1><p>Search any makeup product, shade, language, or region. Choose which platforms to search.</p></div>
+      <form id="searchForm" class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="query">Brand, product and shade</label><input id="query" name="query" placeholder="Brand + product + shade (any brand)" required maxlength="180" autocomplete="off"><button type="submit">Find videos</button></form>
+    </section>
+    <section class="results" id="results" hidden><div class="results-head"><div><span class="eyebrow muted">VIDEO LINKS</span><h2>Results for <span id="queryLabel"></span></h2><p id="resultStatus">Searching for direct video links…</p></div></div>
+      <div class="platform-preferences" role="group" aria-label="Choose platforms to search"><button class="filter-chip selected" data-platform="all" aria-pressed="true">All platforms</button><button class="filter-chip selected" data-platform="youtube" aria-pressed="true"><i class="yt-dot">▶</i> YouTube</button><button class="filter-chip selected" data-platform="instagram" aria-pressed="true"><i class="ig-dot">◎</i> Instagram</button><button class="filter-chip selected" data-platform="facebook" aria-pressed="true"><i class="fb-dot">f</i> Facebook</button><button class="filter-chip selected" data-platform="tiktok" aria-pressed="true"><i class="tt-dot">♪</i> TikTok</button><button id="criticalToggle" class="filter-chip" aria-pressed="false">Critical only</button><label class="sort-label">Sort <select id="sortSelect"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><button id="searchAgain" class="search-small">Search selected platforms</button></div>
+      <div class="video-grid" id="videoGrid"></div><p class="no-aggregation">Only direct URLs returned from live search are shown. Cards link to the original platform; no video is stored, embedded, or re-hosted. Check labels and dates at the source.</p>
+    </section>
+    <section class="how"><span class="eyebrow muted">HOW IT WORKS</span><h2>One query, your choice of platforms.</h2><div class="steps"><p><b>01</b><span>Type any brand, product, shade, or combination. There’s no limited product catalog.</span></p><p><b>02</b><span>Choose a platform link. You leave Blendcheck and continue on that platform.</span></p><p><b>03</b><span>Use that platform’s own sort and filters to find newest or critical reviews.</span></p></div></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">b</span><span>blendcheck</span></a><span>Independent search launcher · No video hosting or ownership</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

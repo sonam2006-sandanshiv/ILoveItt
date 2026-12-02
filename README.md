@@ -14,7 +14,7 @@ Keys are used only by the server and must not be committed. `.env` is ignored by
 ## Search and images
 
 - YouTube uses Data API v3 `search.list`, sorted by date, 50 results per page. Use **Load more YouTube videos** to request subsequent pages.
-- Instagram searches combine Apify public Reel results with Tavily-indexed Instagram Reel links. TikTok searches use its own Apify Actor and token. Each Apify run is limited to 15 items and a US$0.50 maximum-charge cap (Apify's minimum accepted cap). Private or unavailable content is not accessed.
+- Instagram Reel links come from Tavily and are enriched with Apify's public Reel metadata and thumbnail URLs. TikTok searches use its own Apify Actor and token. Each Apify run is limited to 15 items and a US$0.50 maximum-charge cap (Apify's minimum accepted cap). Private or unavailable content is not accessed.
 - Facebook search uses Tavily. Result images come from the API response; thumbnails load from their HTTPS source URLs and fall back to a platform tile when missing or unavailable.
 - Creator, date, sponsored status, and thumbnails are shown only when present in API output. Search results are not exhaustive; platform indexing, quotas, access, and actor availability limit coverage.
 

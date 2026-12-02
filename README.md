@@ -5,7 +5,7 @@ Search public makeup video results across YouTube, Instagram, TikTok, and Facebo
 ## Run locally
 
 1. Use Node.js 18 or newer.
-2. Copy `.env.example` to `.env` and set `YOUTUBE_API_KEY`, `TAVILY_API_KEY`, and `APIFY_API_KEY`.
+2. Copy `.env.example` to `.env` and set `YOUTUBE_API_KEY`, `TAVILY_API_KEY`, `APIFY_API_KEY_INSTAGRAM`, and `APIFY_API_KEY_TIKTOK`. The two Apify tokens are used separately for their respective platforms.
 3. Run `npm start` in this folder.
 4. Open `http://localhost:8000`.
 
@@ -14,7 +14,7 @@ Keys are used only by the server and must not be committed. `.env` is ignored by
 ## Search and images
 
 - YouTube uses Data API v3 `search.list`, sorted by date, 50 results per page. Use **Load more YouTube videos** to request subsequent pages.
-- Instagram reels and TikTok videos use Apify Actors on public results. Each platform request is capped at 50 dataset items and a maximum Apify charge of US$0.10 per run. Private or unavailable content is not accessed.
+- Instagram searches combine Apify public Reel results with Tavily-indexed Instagram Reel links. TikTok searches use its own Apify Actor and token. Each Apify run is limited to 15 items and a US$0.50 maximum-charge cap (Apify's minimum accepted cap). Private or unavailable content is not accessed.
 - Facebook search uses Tavily. Result images come from the API response; thumbnails load from their HTTPS source URLs and fall back to a platform tile when missing or unavailable.
 - Creator, date, sponsored status, and thumbnails are shown only when present in API output. Search results are not exhaustive; platform indexing, quotas, access, and actor availability limit coverage.
 

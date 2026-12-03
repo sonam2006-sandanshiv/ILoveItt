@@ -1,4 +1,4 @@
-# Blendcheck
+# ILoveIt
 
 Search public makeup video results across YouTube, Instagram, TikTok, and Facebook. Choose the platforms on each search. Every result links to its original platform; the app does not save, download, embed, or re-host videos or images.
 

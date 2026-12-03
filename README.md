@@ -27,3 +27,6 @@ The Critical only control requires a reliable critical verdict. Current search A
 - [Apify Instagram Scraper](https://apify.com/apify/instagram-scraper)
 - [Apify TikTok Scraper](https://apify.com/clockworks/tiktok-scraper)
 - [Tavily Search API](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+
+### Formula research assistant
+The formula assistant uses Tavily to find public ingredient-list and formulation sources, then sends only those search excerpts to Groq for a cautious comparison. Configure `GROQ_API_KEY` and `GROQ_MODEL` in your local `.env` (never commit `.env`). Use a newly rotated key if a prior key was exposed. The assistant labels changes as confirmed only when the supplied evidence supports both ingredient lists; dates remain unverified without a dated source.

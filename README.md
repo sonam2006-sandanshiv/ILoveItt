@@ -26,13 +26,20 @@ ILoveIt helps makeup shoppers and beauty enthusiasts find product reviews, shade
 The **AI Helper** researches public ingredient sources for a product question, gives a concise, evidence-based answer, links its sources, and supports follow-up questions. It is designed to distinguish what an ingredient list can show from claims that need other evidence, such as how opaque a product looks in a swatch.
 
 ## Features
-
-- Search any free-text brand, product, shade, or makeup look.
-- Search reviews, dupe discussions, or sponsored and gifted content across selected platforms.
-- Filter by platform, date range, and sponsorship; sort by date. Load additional YouTube results when available.
-- Review source-provided titles, thumbnails, creator names, dates, and sponsorship indicators where available.
-- Ask ingredient research questions and follow up with linked sources.
-- Open videos on their original platforms. ILoveIt does not host, download, or embed video content.
+- 1. Universal Beauty Search
+Search any brand, product, shade, or makeup look using free-text queries.
+2. Cross-Platform Video Discovery
+Find product reviews, dupes, sponsored content, and gifted collaborations across supported platforms.
+3. Smart Content Filters
+Filter by platform, date range, and sponsorship status. Sort results by date.
+4. Creator & Video Insights
+View available video thumbnails, titles, creator names, publication dates, and sponsorship indicators.
+5. AI Ingredient Research Assistant
+Ask questions about cosmetic ingredients, explore product formulations, and follow linked research sources.
+6. Extended YouTube Discovery
+Load additional YouTube results when more matching videos are available.
+7. Direct Source Access
+Open videos on their original platforms. ILoveIt does not host, download, or embed video content.
 
 ## Challenges I faced
 

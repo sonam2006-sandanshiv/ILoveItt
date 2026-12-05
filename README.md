@@ -18,11 +18,6 @@ https://github.com/user-attachments/assets/76fde837-4e7a-43bf-a676-1a9bc331fd11
 
 
 
-<!-- Add these three screenshots when ready. -->
-
-| Website front page | Search dashboard | AI Helper |
-| --- | --- | --- |
-| `screenshots/homepage.png` | `screenshots/dashboard.png` | `screenshots/ai-helper.png` |
 
 ## What it does
 

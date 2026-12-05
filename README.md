@@ -68,6 +68,17 @@ The browser sends requests to the built-in Node.js HTTP server. The server calls
 
 4. Open [http://localhost:8000](http://localhost:8000). Set `PORT` in `.env` to use a different port.
 
+## Deploy to Vercel
+
+The frontend is served as static files, and the two API routes run as Vercel Node.js Functions. The `api/` functions call the same provider logic used by the local server. No frontend build command is needed.
+
+1. Push this repository to GitHub and import `sonam2006-sandanshiv/ILoveItt` from the Vercel dashboard.
+2. Set the Framework Preset to **Other**. Leave the Build Command and Output Directory empty; use the repository root as the Root Directory.
+3. In **Project Settings → Environment Variables**, add the provider keys listed below. Add `GROQ_MODEL` only if you want to override the default model. Do not add `PORT`; Vercel supplies the runtime configuration.
+4. Deploy, then test a search and an AI Helper question. Provider features without their corresponding key will report that the key is missing.
+
+The project sets a 120-second maximum duration for its API functions because some provider searches can take longer than a typical short request. Function duration limits depend on the Vercel plan. Keep `.env` out of Git; configure secrets in Vercel instead.
+
 ### API keys
 
 | Variable | Used for |
@@ -91,7 +102,9 @@ Missing credentials disable the related provider or feature and are reported in 
 ├── styles.css          # Responsive visual styles
 ├── app.js              # Search, filters, results, and AI Helper interactions
 ├── butterflies.js      # Decorative hero animation
-├── server.js           # Static server, provider integrations, and API routes
+├── server.js           # Local static server and shared provider integrations
+├── api/                # Vercel serverless API entry points
+├── vercel.json         # Vercel function duration configuration
 ├── .env.example        # Environment variable template
 └── package.json        # Start scripts and Node.js requirement
 ```
@@ -99,10 +112,6 @@ Missing credentials disable the related provider or feature and are reported in 
 ## Validation and limitations
 
 Searches query live provider APIs; the project has no local video dataset, database, or seeded results. The server rejects unsupported video URLs and deduplicates results, but provider metadata and coverage vary. Dupe and sponsorship categories rely on searchable text or provider metadata and can miss relevant videos or misclassify ambiguous ones. Ingredient answers reflect the public source excerpts returned at request time; they are research assistance, not product testing or a substitute for a visual swatch. No automated test suite or benchmark dataset is currently included.
-
-## Next steps
-
-Potential improvements include automated tests for provider responses and URL validation, clearer per-provider setup diagnostics, broader source coverage, and deployment guidance. Add the project demo video and the three screenshots above when they are ready.
 
 ## Credits and license
 

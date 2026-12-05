@@ -216,7 +216,7 @@
     }
     requestAnimationFrame(frame);
   };
-  document.addEventListener('blendcheck:results', e => {
+  document.addEventListener('iloveit:results', e => {
     paused = Boolean(e.detail?.visible);
     if (!paused) requestAnimationFrame(frame);
   });

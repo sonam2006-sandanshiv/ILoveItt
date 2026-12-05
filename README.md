@@ -39,6 +39,20 @@ The **AI Helper** researches public ingredient sources for a product question, g
 - Ask ingredient research questions and follow up with linked sources.
 - Open videos on their original platforms. ILoveIt does not host, download, or embed video content.
 
+## Challenges I faced
+
+One of the biggest challenges was finding makeup videos across several social apps. It is not as simple as scraping a page: platforms expose different information, and direct scraping can break when a site changes or restricts access. Search coverage and available details such as creator names, dates, and sponsorship labels also vary from source to source.
+
+I had to combine different sources to make cross-platform discovery work: YouTube's Data API, Tavily search, and Apify actors. I also added URL checks, duplicate removal, and fallbacks where possible. Even with that work, results depend on what each provider can access and return, so the search is useful but not exhaustive.
+
+## What I learned
+
+- Building the interface is only one part of a product; connecting to real services means handling missing data, provider errors, rate limits, and changing access.
+- Combining sources and validating results makes search more resilient, while clear limits help set honest expectations about coverage.
+- API credentials belong on the server. Keeping provider calls out of browser code protects keys and makes the app easier to deploy safely.
+- AI answers are only as reliable as the evidence behind them. Ingredient lists can inform some questions, but they cannot prove things like how opaque a product looks on the lips.
+- Deployment affects how an app is structured. Moving the backend to Vercel Functions let me keep the same API paths while serving the frontend as static files.
+
 ## How it works
 
 ```mermaid

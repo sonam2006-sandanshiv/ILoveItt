@@ -2,7 +2,12 @@
 
 **Makeup video discovery across platforms, with ingredient research in one place.** Search any brand, product, shade, or look; explore public video links from YouTube, Instagram, TikTok, and Facebook; and ask the AI Helper questions about published product ingredients.
 
-<!-- Add the full project demo video here. Example: [Watch the demo](VIDEO_URL) -->
+<!-- Add the full project demo video here. 
+
+
+https://github.com/user-attachments/assets/bcc74360-fd9c-46e7-872c-7028df081f21
+
+
 
 ## See it in action
 

@@ -1,32 +1,109 @@
 # ILoveIt
 
-Search public makeup video results across YouTube, Instagram, TikTok, and Facebook. Choose the platforms on each search. Every result links to its original platform; the app does not save, download, embed, or re-host videos or images.
+**Makeup video discovery across platforms, with ingredient research in one place.** Search any brand, product, shade, or look; explore public video links from YouTube, Instagram, TikTok, and Facebook; and ask the AI Helper questions about published product ingredients.
+
+<!-- Add the full project demo video here. Example: [Watch the demo](VIDEO_URL) -->
+
+## See it in action
+
+<!-- Add these three screenshots when ready. -->
+
+| Website front page | Search dashboard | AI Helper |
+| --- | --- | --- |
+| `screenshots/homepage.png` | `screenshots/dashboard.png` | `screenshots/ai-helper.png` |
+
+## What it does
+
+ILoveIt helps makeup shoppers and beauty enthusiasts find product reviews, shade comparisons, dupe discussions, and sponsored or gifted content without being limited to a built-in product catalogue. Search results include direct public links and available metadata such as creator, date, and thumbnail. Open a result on its original platform to watch it.
+
+The **AI Helper** researches public ingredient sources for a product question, gives a concise, evidence-based answer, links its sources, and supports follow-up questions. It is designed to distinguish what an ingredient list can show from claims that need other evidence, such as how opaque a product looks in a swatch.
+
+## Features
+
+- Search any free-text brand, product, shade, or makeup look.
+- Search reviews, dupe discussions, or sponsored and gifted content across selected platforms.
+- Filter by platform, date range, and sponsorship; sort by date. Load additional YouTube results when available.
+- Review source-provided titles, thumbnails, creator names, dates, and sponsorship indicators where available.
+- Ask ingredient research questions and follow up with linked sources.
+- Open videos on their original platforms. ILoveIt does not host, download, or embed video content.
+
+## How it works
+
+```mermaid
+flowchart LR
+  U[Browser] -->|Search query and filters| S[Node.js server]
+  S --> Y[YouTube Data API]
+  S --> T[Tavily search]
+  S --> A[Apify actors]
+  Y --> S
+  T --> S
+  A --> S
+  S -->|Video links and metadata| U
+  U -->|Product question| S
+  S -->|Ingredient source search| T
+  T -->|Source excerpts| S
+  S -->|Evidence-based answer| G[Groq API]
+  G --> S
+  S -->|Answer and source links| U
+```
+
+The browser sends requests to the built-in Node.js HTTP server. The server calls the relevant providers, validates and deduplicates supported public URLs, and returns results to the page. Instagram search can fall back between Tavily and Apify. For formula questions, Tavily finds public sources and Groq generates a short answer from the returned evidence. API credentials stay on the server in `.env`.
+
+## Technology
+
+- **Runtime:** Node.js 18 or newer; built-in HTTP, filesystem, and URL modules
+- **Frontend:** HTML, CSS, and browser JavaScript; no frontend framework or package dependencies
+- **Search providers:** YouTube Data API v3, Tavily Search API, and Apify Instagram and TikTok actors
+- **AI research:** Tavily Search and Extract APIs, with Groq chat completions
 
 ## Run locally
 
-1. Use Node.js 18 or newer.
-2. Copy `.env.example` to `.env` and set `YOUTUBE_API_KEY`, `TAVILY_API_KEY`, `APIFY_API_KEY_INSTAGRAM`, and `APIFY_API_KEY_TIKTOK`. The two Apify tokens are used separately for their respective platforms.
-3. Run `npm start` in this folder.
-4. Open `http://localhost:8000`.
+1. Install [Node.js 18+](https://nodejs.org/).
+2. Copy `.env.example` to `.env` and add the credentials for the providers you want to use. Keep `.env` private; it is excluded from Git.
+3. Start the server:
 
-Keys are used only by the server and must not be committed. `.env` is ignored by Git. Rotate any key shared in chat before a public deployment.
+   ```bash
+   npm start
+   ```
 
-## Search and images
+4. Open [http://localhost:8000](http://localhost:8000). Set `PORT` in `.env` to use a different port.
 
-- YouTube uses Data API v3 `search.list`, sorted by date, 50 results per page. Use **Load more YouTube videos** to request subsequent pages.
-- Instagram Reel links come from Tavily and are enriched with Apify's public Reel metadata and thumbnail URLs. TikTok searches use its own Apify Actor and token. Each Apify run is limited to 15 items and a US$0.50 maximum-charge cap (Apify's minimum accepted cap). Private or unavailable content is not accessed.
-- Facebook search uses Tavily. Result images come from the API response; thumbnails load from their HTTPS source URLs and fall back to a platform tile when missing or unavailable.
-- Creator, date, sponsored status, and thumbnails are shown only when present in API output. Search results are not exhaustive; platform indexing, quotas, access, and actor availability limit coverage.
+### API keys
 
-The Critical only control requires a reliable critical verdict. Current search APIs do not supply one consistently, so these results remain unclassified.
+| Variable | Used for |
+| --- | --- |
+| `YOUTUBE_API_KEY` | YouTube search |
+| `TAVILY_API_KEY` | Instagram/Facebook search and ingredient source research |
+| `APIFY_API_KEY_INSTAGRAM` | Instagram Reel metadata and fallback search |
+| `APIFY_API_KEY_TIKTOK` | TikTok search |
+| `GROQ_API_KEY` | AI Helper answers |
+| `GROQ_FALLBACK_API_KEY` | Optional retry if the primary Groq key hits quota or rate limits |
+| `GROQ_MODEL` | Optional model override; defaults to `openai/gpt-oss-20b` |
+| `PORT` | Optional server port; defaults to `8000` |
 
-## API references
+Missing credentials disable the related provider or feature and are reported in the interface. Search results depend on provider access, quotas, indexing, and availability; they are not exhaustive. Sponsorship labels and dates are shown only when the source provides enough information. The current search sources do not provide reliable critical-review verdicts, so a critical-only filter is not available.
 
-- [YouTube Data API: search.list](https://developers.google.com/youtube/v3/docs/search/list)
-- [Apify Actor API](https://docs.apify.com/api/v2)
-- [Apify Instagram Scraper](https://apify.com/apify/instagram-scraper)
-- [Apify TikTok Scraper](https://apify.com/clockworks/tiktok-scraper)
-- [Tavily Search API](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+## Project files
 
-### Formula research assistant
-The formula assistant uses Tavily to find public ingredient-list and formulation sources, then sends only those search excerpts to Groq for a cautious comparison. Configure `GROQ_API_KEY` and `GROQ_MODEL` in your local `.env` (never commit `.env`). Use a newly rotated key if a prior key was exposed. The assistant labels changes as confirmed only when the supplied evidence supports both ingredient lists; dates remain unverified without a dated source.
+```text
+.
+├── index.html          # Page structure and AI Helper dialog
+├── styles.css          # Responsive visual styles
+├── app.js              # Search, filters, results, and AI Helper interactions
+├── butterflies.js      # Decorative hero animation
+├── server.js           # Static server, provider integrations, and API routes
+├── .env.example        # Environment variable template
+└── package.json        # Start scripts and Node.js requirement
+```
+
+## Validation and limitations
+
+Searches query live provider APIs; the project has no local video dataset, database, or seeded results. The server rejects unsupported video URLs and deduplicates results, but provider metadata and coverage vary. Dupe and sponsorship categories rely on searchable text or provider metadata and can miss relevant videos or misclassify ambiguous ones. Ingredient answers reflect the public source excerpts returned at request time; they are research assistance, not product testing or a substitute for a visual swatch. No automated test suite or benchmark dataset is currently included.
+
+## Next steps
+
+Potential improvements include automated tests for provider responses and URL validation, clearer per-provider setup diagnostics, broader source coverage, and deployment guidance. Add the project demo video and the three screenshots above when they are ready.
+
+## Credits and license
+
+ILoveIt integrates third-party search and AI APIs; video content remains with its original publishers. No author attribution or license is currently specified in this repository. Add contributor details and a `LICENSE` file before redistributing the project.

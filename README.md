@@ -18,8 +18,6 @@ https://github.com/user-attachments/assets/76fde837-4e7a-43bf-a676-1a9bc331fd11
 
 
 
-
-
 ## What it does
 
 ILoveIt helps makeup shoppers and beauty enthusiasts find product reviews, shade comparisons, dupe discussions, and sponsored or gifted content without being limited to a built-in product catalogue. Search results include direct public links and available metadata such as creator, date, and thumbnail. Open a result on its original platform to watch it.
